@@ -40,7 +40,7 @@ br.mb{display:none}
 @media(max-width:600px){br.mb{display:inline}br.dx{display:none}}
 
 /* hero */
-.hero{position:relative;min-height:100svh;display:grid;align-items:end;padding:0 max(6vw,20px) calc(64px + env(safe-area-inset-bottom));isolation:isolate}
+.hero{position:relative;min-height:var(--sv,100svh);display:grid;align-items:end;padding:0 max(6vw,20px) calc(64px + env(safe-area-inset-bottom));isolation:isolate}
 .hero .bg{position:absolute;inset:0;z-index:-1;overflow:hidden}
 .hero .bg img{width:100%;height:100%;object-fit:cover;object-position:60% 40%;transform:scale(1.06);animation:settle 2.4s cubic-bezier(.2,.7,.2,1) forwards}
 .hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(49,8,7,.55) 0%,rgba(49,8,7,.35) 35%,rgba(49,8,7,.92) 78%,var(--bg) 100%)}
@@ -60,8 +60,8 @@ br.mb{display:none}
 .in-2{animation-delay:.12s}.in-3{animation-delay:.22s}.in-4{animation-delay:.32s}
 @keyframes heroin{from{opacity:0;transform:translateY(16px)}}
 @media(max-width:600px){
- .hero{min-height:100svh;align-items:end;padding-top:0}
- .hero .bg{bottom:auto;height:60svh}
+ .hero{min-height:var(--sv,100svh);align-items:end;padding-top:0}
+ .hero .bg{bottom:auto;height:calc(var(--sv,100svh) * .6)}
  .hero .bg img{object-position:64% 62%;animation:none;transform:none}
  .hero .bg::after{background:linear-gradient(180deg,rgba(49,8,7,.6) 0%,rgba(49,8,7,0) 26%,rgba(49,8,7,.15) 48%,rgba(49,8,7,.85) 80%,var(--bg) 100%)}
  .hero h1{font-size:clamp(68px,21vw,96px)}
@@ -335,6 +335,8 @@ const WA='https://wa.me/77751600636?text='+encodeURIComponent('Здравств�
 document.querySelectorAll('a.wa').forEach(a=>{a.href=WA;a.target='_blank';a.rel='noopener'});
 
 if(/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent))document.documentElement.classList.add('nsaf');
+// first screen height: measured once in px, recalculated only when width changes (rotation), so toolbar show/hide doesn't stretch the photo
+let lw=0;const fixH=()=>{if(innerWidth===lw)return;lw=innerWidth;document.documentElement.style.setProperty('--sv',innerHeight+'px')};fixH();addEventListener('resize',fixH);
 
 // reveal
 const io=new IntersectionObserver(es=>{let d=0;es.forEach(e=>{if(e.isIntersecting){e.target.style.transitionDelay=Math.min(d,160)+'ms';d+=50;e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
