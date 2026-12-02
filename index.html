@@ -31,8 +31,8 @@ p{margin:0}
 .lead{font-size:clamp(17px,1.5vw,19px);color:var(--sand);max-width:560px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;font:600 15px var(--sans);text-decoration:none;transition:transform .25s,background .25s}
 .btn:hover{transform:translateY(-2px)}
-.btn.fill{background:var(--cream);color:var(--bg)}
-.btn.fill:hover{background:#fff}
+.btn.fill,.float{background:linear-gradient(180deg,#ecd6b8 0%,#cfa982 100%);color:#2a0606;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 28px -12px rgba(207,169,130,.55)}
+.btn.fill:hover{filter:brightness(1.05)}
 .btn.ghost{border:1px solid rgba(243,232,216,.35)}
 .btn.ghost:hover{background:rgba(243,232,216,.08)}
 .btn:focus-visible,.mo:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
@@ -40,7 +40,7 @@ br.mb{display:none}
 @media(max-width:600px){br.mb{display:inline}br.dx{display:none}}
 
 /* hero */
-.hero{position:relative;min-height:var(--vh,100svh);display:grid;align-items:end;padding:0 max(6vw,20px) calc(64px + env(safe-area-inset-bottom));isolation:isolate}
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;padding:0 max(6vw,20px) calc(64px + env(safe-area-inset-bottom));isolation:isolate}
 .hero .bg{position:absolute;inset:0;z-index:-1;overflow:hidden}
 .hero .bg img{width:100%;height:100%;object-fit:cover;object-position:60% 40%;transform:scale(1.06);animation:settle 2.4s cubic-bezier(.2,.7,.2,1) forwards}
 .hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(49,8,7,.55) 0%,rgba(49,8,7,.35) 35%,rgba(49,8,7,.92) 78%,var(--bg) 100%)}
@@ -51,7 +51,25 @@ br.mb{display:none}
 .hero .sub{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3.2vw,40px);color:var(--sand);margin:14px 0 26px}
 .dirs{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;letter-spacing:.12em;color:var(--mute);margin-bottom:34px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-@media(max-width:600px){.hero{padding-bottom:calc(96px + env(safe-area-inset-bottom))}.cta .btn{flex:1 1 100%}}
+@media(max-width:600px){.hero{padding-bottom:calc(40px + env(safe-area-inset-bottom))}.cta .btn{flex:1 1 100%}}
+
+
+.ic{width:1em;height:1em;flex:none;vertical-align:-.12em}
+.links .ar .ic{width:22px;height:22px}
+.in-1,.in-2,.in-3,.in-4{animation:heroin 1s cubic-bezier(.2,.7,.2,1) both}
+.in-2{animation-delay:.12s}.in-3{animation-delay:.22s}.in-4{animation-delay:.32s}
+@keyframes heroin{from{opacity:0;transform:translateY(16px)}}
+@media(max-width:600px){
+ .hero{min-height:100svh;align-items:end;padding-top:0}
+ .hero .bg{bottom:auto;height:60svh}
+ .hero .bg img{object-position:64% 62%;animation:none;transform:none}
+ .hero .bg::after{background:linear-gradient(180deg,rgba(49,8,7,.6) 0%,rgba(49,8,7,0) 26%,rgba(49,8,7,.15) 48%,rgba(49,8,7,.85) 80%,var(--bg) 100%)}
+ .hero h1{font-size:clamp(68px,21vw,96px)}
+ .hero .sub{font-size:24px;margin:10px 0 18px}
+ .dirs{margin-bottom:26px}
+ .nsaf .hero{padding-bottom:calc(44px + env(safe-area-inset-bottom))}
+ .nsaf .float{bottom:calc(30px + env(safe-area-inset-bottom))}
+}
 
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:start}
@@ -97,7 +115,7 @@ br.mb{display:none}
 .months{margin-top:44px;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px;scrollbar-width:none}
 .months::-webkit-scrollbar{display:none}
 .mo{flex:none;scroll-snap-align:start;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--sand);font:500 14px var(--sans);cursor:pointer;transition:background .25s,color .25s,border-color .25s;position:relative}
-.mo[aria-selected=true]{background:var(--cream);color:var(--bg);border-color:var(--cream)}
+.mo[aria-selected=true]{background:#e6cba9;color:#2a0606;border-color:#e6cba9}
 .mo.past:not([aria-selected=true]){color:var(--mute);border-style:dashed;opacity:.75}
 .badge.done{background:rgba(243,232,216,.08);color:var(--mute)}
 .panel.was .events li{color:var(--mute)}
@@ -150,13 +168,13 @@ br.mb{display:none}
 footer{padding:36px max(6vw,20px) calc(36px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
 
 /* floating CTA (phone) */
-.float{position:fixed;left:12%;width:76%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:20;display:none;min-height:54px;border-radius:999px;background:var(--cream);color:var(--bg);font:600 15px var(--sans);text-decoration:none;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.35);transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.float{position:fixed;left:12%;width:76%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:20;display:none;min-height:54px;border-radius:999px;font:600 15px var(--sans);text-decoration:none;align-items:center;justify-content:center;gap:10px;transform:translateY(calc(100% + 110px));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .float.on{transform:none}
 @media(max-width:760px){.float{display:flex}}
 
 /* reveal */
-html.js .rise:not(.in){opacity:0;transform:translateY(26px)}
-.rise{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+html.js .rise:not(.in){opacity:0;transform:translateY(14px)}
+.rise{transition:opacity .7s ease-out,transform .7s cubic-bezier(.22,.61,.36,1)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html.js .rise:not(.in){opacity:1;transform:none}}
 </style>
 <script>document.documentElement.classList.add('js');if('scrollRestoration'in history)history.scrollRestoration='manual'</script>
@@ -167,11 +185,11 @@ html.js .rise:not(.in){opacity:0;transform:translateY(26px)}
   <div class="bg"><img src="images/club-gathering.jpg" alt="Ужин клуба My Soul при свечах" fetchpriority="high"></div>
   <div class="seal"><img src="images/logo.png" alt="Логотип My Soul">Премиум-клуб · Астана</div>
   <div class="wrap" style="width:100%">
-    <h1 class="rise">My <em>Soul</em></h1>
-    <p class="sub rise">Искусство жить в балансе</p>
-    <div class="dirs rise"><span>MIND</span><span>BODY</span><span>LIFE</span><span>WORLD</span></div>
-    <div class="cta rise">
-      <a class="btn fill wa" href="#">Вступить в клуб ↗</a>
+    <h1 class="in-1">My <em>Soul</em></h1>
+    <p class="sub in-2">Искусство жить в балансе</p>
+    <div class="dirs in-3"><span>MIND</span><span>BODY</span><span>LIFE</span><span>WORLD</span></div>
+    <div class="cta in-4">
+      <a class="btn fill wa" href="#">Вступить в клуб <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a class="btn ghost" href="#season">Программа сезона</a>
     </div>
   </div>
@@ -289,7 +307,7 @@ html.js .rise:not(.in){opacity:0;transform:translateY(26px)}
         <li class="rise">Расскажем о клубе и ближайших событиях.</li>
         <li class="rise">Оплачиваете взнос — и вы в клубе.</li>
       </ol>
-      <a class="btn fill wa rise" href="#">Написать в WhatsApp ↗</a>
+      <a class="btn fill wa rise" href="#">Написать в WhatsApp <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </div>
 </section>
@@ -300,27 +318,26 @@ html.js .rise:not(.in){opacity:0;transform:translateY(26px)}
     <h2 class="rise">Добро пожаловать <em>в My Soul</em></h2>
     <p class="lead rise">Ответим на вопросы и пригласим на ближайшее событие клуба.</p>
     <div class="links">
-      <a class="wa rise" href="#"><div><small>WhatsApp</small><strong>Написать в клуб</strong></div><span class="ar">↗</span></a>
-      <a class="rise" href="https://www.instagram.com/club.mysoul/" target="_blank" rel="noopener"><div><small>Instagram</small><strong>@club.mysoul</strong></div><span class="ar">↗</span></a>
-      <a class="rise" href="tel:+77751600636"><div><small>Телефон</small><strong>+7 (775) 160-06-36</strong></div><span class="ar">↗</span></a>
+      <a class="wa rise" href="#"><div><small>WhatsApp</small><strong>Написать в клуб</strong></div><span class="ar"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="rise" href="https://www.instagram.com/club.mysoul/" target="_blank" rel="noopener"><div><small>Instagram</small><strong>@club.mysoul</strong></div><span class="ar"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="rise" href="tel:+77751600636"><div><small>Телефон</small><strong>+7 (775) 160-06-36</strong></div><span class="ar"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
     </div>
   </div>
 </section>
 
-<footer><span>© 2026 My Soul · Премиум-клуб · Астана</span><a href="https://www.instagram.com/club.mysoul/" target="_blank" rel="noopener" style="text-decoration:none">Instagram @club.mysoul ↗</a></footer>
+<footer><span>© 2026 My Soul · Премиум-клуб · Астана</span><a href="https://www.instagram.com/club.mysoul/" target="_blank" rel="noopener" style="text-decoration:none">Instagram @club.mysoul <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></footer>
 
-<a class="float wa" id="float" href="#">Вступить в клуб ↗</a>
+<a class="float wa" id="float" href="#">Вступить в клуб <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
 <script>
 {
 const WA='https://wa.me/77751600636?text='+encodeURIComponent('Здравствуйте! Хочу узнать о вступлении в клуб My Soul.');
 document.querySelectorAll('a.wa').forEach(a=>{a.href=WA;a.target='_blank';a.rel='noopener'});
 
-// first screen height fixed once (iOS)
-document.documentElement.style.setProperty('--vh',window.innerHeight+'px');
+if(/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent))document.documentElement.classList.add('nsaf');
 
 // reveal
-const io=new IntersectionObserver(es=>{let d=0;es.forEach(e=>{if(e.isIntersecting){e.target.style.transitionDelay=Math.min(d,180)+'ms';d+=60;e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -15% 0px'});
+const io=new IntersectionObserver(es=>{let d=0;es.forEach(e=>{if(e.isIntersecting){e.target.style.transitionDelay=Math.min(d,160)+'ms';d+=50;e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rise').forEach(el=>io.observe(el));
 
 // season
@@ -366,7 +383,7 @@ requestAnimationFrame(()=>{const b=document.getElementById('m'+cur);box.scrollLe
 // floating CTA: hidden on hero, membership, contacts
 const fl=document.getElementById('float'),hide=new Set();
 const fo=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?hide.add(e.target):hide.delete(e.target));fl.classList.toggle('on',hide.size===0)});
-['top','membership','contacts'].forEach(id=>fo.observe(document.getElementById(id)));
+['top','membership','contacts'].forEach(id=>fo.observe(document.getElementById(id)));fo.observe(document.querySelector('footer'));
 }
 </script>
 </body>
