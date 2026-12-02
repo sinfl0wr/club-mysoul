@@ -1,0 +1,4 @@
+/*
+  X-Content-Type-Options: nosniff
+/images/*
+  Cache-Control: public, max-age=2592000

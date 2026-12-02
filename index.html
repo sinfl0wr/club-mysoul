@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Soul — премиум-клуб</title>
+<meta name="description" content="My Soul — премиум-клуб для мужчин и женщин в Астане. Развитие, тело, досуг и путешествия. Сезон октябрь 2026 — август 2027.">
+<meta name="theme-color" content="#310807">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тихая роскошь закрытого клуба — мало слов, много воздуха.
+   IDEA: клубная карта и программка сезона, как в частном клубе.
+   PICTURE: тёплый ужин при свечах + сургучная печать MS.
+   COLOUR and TYPE: бордо #310807, вино #65272c, крем #f3e8d8; Cormorant Garamond + Manrope.
+   LAYOUT: постер-первый экран, 4 направления сеткой, программка сезона с вкладками, карта членства. */
+:root{color-scheme:dark;--bg:#310807;--bg2:#3d0e0d;--wine:#65272c;--wine2:#571a20;--cream:#f3e8d8;--sand:#d6bfb0;--mute:#a88d7e;--line:rgba(243,232,216,.14);--serif:"Cormorant Garamond",Georgia,serif;--sans:Manrope,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);overflow-x:hidden;overscroll-behavior:none;scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--cream);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,5.2vw,64px)}
+h2 em,h1 em{font-style:italic;color:var(--sand)}
+p{margin:0}
+.band{padding:clamp(72px,10vw,140px) max(6vw,20px)}
+.wrap{max-width:1180px;margin:0 auto}
+.kick{font-size:13px;letter-spacing:.04em;color:var(--mute);margin-bottom:22px}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--sand);max-width:560px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;font:600 15px var(--sans);text-decoration:none;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.fill{background:var(--cream);color:var(--bg)}
+.btn.fill:hover{background:#fff}
+.btn.ghost{border:1px solid rgba(243,232,216,.35)}
+.btn.ghost:hover{background:rgba(243,232,216,.08)}
+.btn:focus-visible,.mo:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+br.mb{display:none}
+@media(max-width:600px){br.mb{display:inline}br.dx{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:var(--vh,100svh);display:grid;align-items:end;padding:0 max(6vw,20px) calc(64px + env(safe-area-inset-bottom));isolation:isolate}
+.hero .bg{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:60% 40%;transform:scale(1.06);animation:settle 2.4s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(49,8,7,.55) 0%,rgba(49,8,7,.35) 35%,rgba(49,8,7,.92) 78%,var(--bg) 100%)}
+@keyframes settle{to{transform:scale(1)}}
+.hero .seal{position:absolute;top:calc(28px + env(safe-area-inset-top));left:max(6vw,20px);display:flex;align-items:center;gap:14px;font-size:13px;color:var(--sand)}
+.hero .seal img{width:56px;height:56px}
+.hero h1{font-size:clamp(76px,15vw,200px);font-weight:500;letter-spacing:-.01em;line-height:.9}
+.hero .sub{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3.2vw,40px);color:var(--sand);margin:14px 0 26px}
+.dirs{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;letter-spacing:.12em;color:var(--mute);margin-bottom:34px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:600px){.hero{padding-bottom:calc(96px + env(safe-area-inset-bottom))}.cta .btn{flex:1 1 100%}}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:start}
+.verbs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.verbs li{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:clamp(24px,2.6vw,32px)}
+.verbs li span{font:13px var(--sans);color:var(--mute)}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+
+/* balance */
+.balance{background:var(--bg2)}
+.pairs{margin-top:54px;display:grid;gap:0}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr);align-items:center;padding:22px 0;border-top:1px solid var(--line);font-family:var(--serif);font-size:clamp(22px,3vw,40px)}
+.pair:last-child{border-bottom:1px solid var(--line)}
+.pair b{font-weight:500}
+.pair i{text-align:right;color:var(--sand)}
+.pair .dot{justify-self:center;width:9px;height:9px;border-radius:50%;background:var(--sand)}
+@media(max-width:600px){.pair{grid-template-columns:1fr;gap:2px;text-align:left}.pair i{text-align:left}.pair .dot{display:none}.pair i::before{content:"и "; font-style:normal;color:var(--mute)}}
+
+/* directions */
+.grid4{margin-top:56px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.dir{background:var(--bg);padding:clamp(28px,3.4vw,48px);display:flex;flex-direction:column;gap:16px;min-height:340px}
+.dir .en{font-family:var(--serif);font-size:clamp(52px,6vw,84px);line-height:.9;letter-spacing:.02em}
+.dir .ru{font-size:13px;letter-spacing:.1em;color:var(--mute)}
+.dir p{color:var(--sand);max-width:440px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.tags span{font-size:13px;padding:6px 13px;border:1px solid var(--line);border-radius:999px;color:var(--cream)}
+@media(max-width:760px){.grid4{grid-template-columns:1fr}.dir{min-height:0}}
+.journey{position:relative;height:clamp(420px,56vw,720px);overflow:hidden}
+.journey img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.journey::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(49,8,7,0) 22%,rgba(49,8,7,0) 55%,rgba(49,8,7,.85) 100%)}
+.journey p{position:absolute;z-index:1;left:max(6vw,20px);right:max(6vw,20px);bottom:clamp(28px,5vw,60px);font-family:var(--serif);font-style:italic;font-size:clamp(28px,3.6vw,48px);line-height:1.1;max-width:760px}
+
+/* anniversary */
+.anni{position:relative;background:var(--wine2);overflow:hidden}
+.anni .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center}
+.anni .big{font-family:var(--serif);font-size:clamp(140px,22vw,300px);line-height:1;font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1;color:rgba(243,232,216,.92);display:flex;flex-direction:column;align-items:center}
+.anni .big small{display:block;font:13px/1 var(--sans);letter-spacing:.12em;color:var(--sand);margin-top:clamp(18px,2.4vw,28px);padding-top:clamp(16px,2vw,22px);border-top:1px solid rgba(243,232,216,.25);text-align:center}
+.anni p{margin-top:20px}
+@media(max-width:700px){.anni .wrap{grid-template-columns:1fr}.anni .big{align-items:flex-start}.anni .big small{text-align:left}}
+
+/* season */
+.season-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.months{margin-top:44px;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px;scrollbar-width:none}
+.months::-webkit-scrollbar{display:none}
+.mo{flex:none;scroll-snap-align:start;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--sand);font:500 14px var(--sans);cursor:pointer;transition:background .25s,color .25s,border-color .25s;position:relative}
+.mo[aria-selected=true]{background:var(--cream);color:var(--bg);border-color:var(--cream)}
+.mo.past:not([aria-selected=true]){color:var(--mute);border-style:dashed;opacity:.75}
+.badge.done{background:rgba(243,232,216,.08);color:var(--mute)}
+.panel.was .events li{color:var(--mute)}
+.mo.now::after{content:"";position:absolute;top:7px;right:8px;width:6px;height:6px;border-radius:50%;background:#e2a07a}
+.panel{margin-top:28px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);border-top:1px solid var(--line);padding-top:40px;min-height:330px}
+.panel .theme{font-family:var(--serif);font-size:clamp(46px,6.4vw,92px);line-height:.95}
+.panel .meta{color:var(--mute);font-size:14px;margin-top:16px}
+.panel .badge{display:inline-block;margin-top:18px;font-size:13px;padding:5px 12px;border-radius:999px;background:rgba(226,160,122,.16);color:#f0c3a6}
+.events{list-style:none;margin:0;padding:0}
+.events li{display:grid;grid-template-columns:44px minmax(0,1fr);padding:18px 0;border-bottom:1px solid var(--line);font-size:clamp(17px,1.6vw,20px)}
+.events li span{color:var(--mute);font-size:13px;padding-top:4px}
+.panel.swap .theme,.panel.swap .events{animation:fadeup .45s ease both}
+@keyframes fadeup{from{opacity:0;transform:translateY(10px)}}
+.weekly{margin-top:40px;padding:22px 26px;border:1px solid var(--line);border-radius:18px;color:var(--sand);display:flex;gap:16px;align-items:center}
+.weekly b{color:var(--cream);font-weight:600}
+.nav{display:flex;gap:8px}
+.nav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--cream);font-size:18px;cursor:pointer}
+.nav button:hover{background:rgba(243,232,216,.08)}
+@media(max-width:760px){.panel{grid-template-columns:1fr;min-height:0}.nav{display:none}}
+
+/* membership */
+.member{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
+.card{position:relative;aspect-ratio:1.586;border-radius:22px;padding:clamp(22px,3vw,34px);background:radial-gradient(120% 90% at 15% 0%,#7a3036 0%,#4a1216 55%,#2a0606 100%);box-shadow:0 40px 80px -30px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.12);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transform:rotate(-3deg)}
+.card::before{content:"";position:absolute;inset:10px;border:1px solid rgba(243,232,216,.16);border-radius:15px;pointer-events:none}
+.card .top{display:flex;justify-content:space-between;align-items:center}
+.card .top img{width:54px;height:54px}
+.card .top span{font-size:12px;letter-spacing:.18em;color:var(--sand)}
+.card .nm{font-family:var(--serif);font-size:clamp(34px,4vw,52px)}
+.card .bot{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.14em;color:var(--sand)}
+.price{margin-top:36px;border-top:1px solid var(--line)}
+.price div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.price span{color:var(--sand)}
+.price b{font-family:var(--serif);font-weight:500;font-size:clamp(30px,3.4vw,42px);white-space:nowrap}
+.steps{list-style:none;padding:0;margin:34px 0 36px;display:grid;gap:14px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:36px minmax(0,1fr);color:var(--sand);counter-increment:s}
+.steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;color:var(--cream)}
+@media(max-width:860px){.member{grid-template-columns:1fr}.card{max-width:440px;transform:rotate(-2deg)}}
+
+/* contacts */
+.contact{text-align:center}
+.contact img.logo{width:96px;margin:0 auto 34px}
+.contact h2{font-size:clamp(40px,6vw,76px)}
+.contact .lead{margin:20px auto 0}
+.links{margin:40px auto 0;max-width:620px;border-top:1px solid var(--line);text-align:left}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .25s}
+.links a:hover{padding-inline:14px}
+.links small{display:block;font-size:13px;color:var(--mute)}
+.links strong{font-family:var(--serif);font-weight:500;font-size:clamp(22px,2.4vw,28px)}
+.links .ar{font-size:20px;color:var(--sand)}
+footer{padding:36px max(6vw,20px) calc(36px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+
+/* floating CTA (phone) */
+.float{position:fixed;left:12%;width:76%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:20;display:none;min-height:54px;border-radius:999px;background:var(--cream);color:var(--bg);font:600 15px var(--sans);text-decoration:none;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.35);transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.float.on{transform:none}
+@media(max-width:760px){.float{display:flex}}
+
+/* reveal */
+html.js .rise:not(.in){opacity:0;transform:translateY(26px)}
+.rise{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html.js .rise:not(.in){opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add('js');if('scrollRestoration'in history)history.scrollRestoration='manual'</script>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="bg"><img src="images/club-gathering.jpg" alt="Ужин клуба My Soul при свечах" fetchpriority="high"></div>
+  <div class="seal"><img src="images/logo.png" alt="Логотип My Soul">Премиум-клуб · Астана</div>
+  <div class="wrap" style="width:100%">
+    <h1 class="rise">My <em>Soul</em></h1>
+    <p class="sub rise">Искусство жить в балансе</p>
+    <div class="dirs rise"><span>MIND</span><span>BODY</span><span>LIFE</span><span>WORLD</span></div>
+    <div class="cta rise">
+      <a class="btn fill wa" href="#">Вступить в клуб ↗</a>
+      <a class="btn ghost" href="#season">Программа сезона</a>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <p class="kick rise">О клубе</p>
+      <h2 class="rise">Закрытое сообщество <em>для тех, кому интересно жить</em></h2>
+      <p class="lead rise" style="margin-top:28px">Для мужчин и женщин, которые выбирают насыщенную жизнь, развитие, качественное окружение и новые впечатления.</p>
+    </div>
+    <ul class="verbs">
+      <li class="rise">Развиваться <span>Mind</span></li>
+      <li class="rise">Общаться <span>Life</span></li>
+      <li class="rise">Путешествовать <span>World</span></li>
+      <li class="rise">Отдыхать <span>Body</span></li>
+      <li class="rise">Пробовать новое <span>Life</span></li>
+      <li class="rise">Жить наполненно <span>Всё вместе</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band balance">
+  <div class="wrap">
+    <p class="kick rise">Философия</p>
+    <h2 class="rise">Качество жизни — <em>это баланс</em></h2>
+    <div class="pairs">
+      <div class="pair rise"><b>Отношения</b><span class="dot"></span><i>свобода</i></div>
+      <div class="pair rise"><b>Работа</b><span class="dot"></span><i>удовольствие</i></div>
+      <div class="pair rise"><b>Тело</b><span class="dot"></span><i>внутреннее состояние</i></div>
+      <div class="pair rise"><b>Достижения</b><span class="dot"></span><i>отдых</i></div>
+      <div class="pair rise"><b>Развитие</b><span class="dot"></span><i>умение наслаждаться</i></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="directions">
+  <div class="wrap">
+    <p class="kick rise">Структура клуба</p>
+    <h2 class="rise">Четыре направления. <br class="dx"><em>Одна жизнь.</em></h2>
+    <div class="grid4">
+      <article class="dir rise">
+        <div class="en">Mind</div><div class="ru">РАЗВИТИЕ</div>
+        <p>Авторские тренинги с психологом Бахыт Курмановой и приглашёнными экспертами.</p>
+        <div class="tags"><span>Отношения</span><span>Самооценка</span><span>Деньги</span><span>Сексуальность</span><span>Реализация</span><span>Здоровье</span><span>Качество жизни</span></div>
+      </article>
+      <article class="dir rise">
+        <div class="en">Body</div><div class="ru">ТЕЛО И ЭНЕРГИЯ</div>
+        <p>Практики, после которых возвращаешься в себя: восстановление, движение, красота.</p>
+        <div class="tags"><span>SPA</span><span>Баня</span><span>Йога</span><span>Пилатес</span><span>Танцы</span><span>Красота</span><span>Телесные практики</span><span>Спорт</span></div>
+      </article>
+      <article class="dir rise">
+        <div class="en">Life</div><div class="ru">ДОСУГ И ВПЕЧАТЛЕНИЯ</div>
+        <p>Время, которое хочется разделить с интересными людьми.</p>
+        <div class="tags"><span>Клубные завтраки</span><span>Театр</span><span>Опера</span><span>Концерты</span><span>Стендап</span><span>Кино</span><span>Музеи</span><span>Мастер-классы</span><span>Игры</span><span>Вечеринки</span><span>Гастро-события</span></div>
+      </article>
+      <article class="dir rise">
+        <div class="en">World</div><div class="ru">ПУТЕШЕСТВИЯ</div>
+        <p>Новые места и впечатления в компании близких по духу.</p>
+        <div class="tags"><span>Загородные выезды</span><span>Боровое</span><span>Алматы</span><span>Баянаул</span><span>Конные прогулки</span><span>Грузия</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="journey"><img src="images/club-journey.jpg" alt="Конная прогулка клуба в горах Казахстана" decoding="async"><p class="rise">За пределами привычного <br class="mb">начинается что-то настоящее.</p></div>
+
+<section class="band anni">
+  <div class="wrap">
+    <div class="big rise">5<small>ЛЕТ MY SOUL</small></div>
+    <div>
+      <p class="kick rise" style="color:var(--sand)">3 октября 2026</p>
+      <h2 class="rise">Пять лет My Soul. <em>Новая глава.</em></h2>
+      <p class="lead rise">Клуб стартовал в день пятилетия My Soul. Сезон уже идёт — присоединиться можно в любой месяц.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="season">
+  <div class="wrap">
+    <div class="season-head">
+      <div>
+        <p class="kick rise">Сезон 2026 / 2027</p>
+        <h2 class="rise">Год, который <em>хочется прожить</em></h2>
+        <p class="lead rise" style="margin-top:20px">Октябрь — август. У каждого месяца своя тема и свои события.</p>
+      </div>
+      <div class="nav rise"><button id="prev" aria-label="Предыдущий месяц">←</button><button id="next" aria-label="Следующий месяц">→</button></div>
+    </div>
+    <div class="months" id="months" role="tablist" aria-label="Месяцы сезона"></div>
+    <div class="panel" id="panel" role="tabpanel">
+      <div><div class="theme" id="theme"></div><div class="meta" id="meta"></div><div id="badge"></div></div>
+      <ol class="events" id="events"></ol>
+    </div>
+    <div class="weekly rise"><span style="font-size:22px">↻</span><p><b>Каждую неделю</b> — челленджи по спорту, питанию, дисциплине и чтению книг.</p></div>
+  </div>
+</section>
+
+<section class="band" id="membership">
+  <div class="wrap member">
+    <div class="card rise">
+      <div class="top"><img src="images/logo.png" alt=""><span>MEMBER</span></div>
+      <div class="nm">My <em>Soul</em></div>
+      <div class="bot"><span>СЕЗОН 26 / 27</span><span>MIND · BODY · LIFE · WORLD</span></div>
+    </div>
+    <div>
+      <p class="kick rise">Членство</p>
+      <h2 class="rise">Ваша жизнь. <em>Ваш круг.</em></h2>
+      <div class="price">
+        <div class="rise"><span>Вступительный взнос, разово</span><b>300 000 ₸</b></div>
+        <div class="rise"><span>Членский взнос в месяц</span><b>30 000 ₸</b></div>
+      </div>
+      <ol class="steps">
+        <li class="rise">Напишите нам в WhatsApp.</li>
+        <li class="rise">Расскажем о клубе и ближайших событиях.</li>
+        <li class="rise">Оплачиваете взнос — и вы в клубе.</li>
+      </ol>
+      <a class="btn fill wa rise" href="#">Написать в WhatsApp ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contacts">
+  <div class="wrap">
+    <img class="logo rise" src="images/logo.png" alt="My Soul">
+    <h2 class="rise">Добро пожаловать <em>в My Soul</em></h2>
+    <p class="lead rise">Ответим на вопросы и пригласим на ближайшее событие клуба.</p>
+    <div class="links">
+      <a class="wa rise" href="#"><div><small>WhatsApp</small><strong>Написать в клуб</strong></div><span class="ar">↗</span></a>
+      <a class="rise" href="https://www.instagram.com/club.mysoul/" target="_blank" rel="noopener"><div><small>Instagram</small><strong>@club.mysoul</strong></div><span class="ar">↗</span></a>
+      <a class="rise" href="tel:+77751600636"><div><small>Телефон</small><strong>+7 (775) 160-06-36</strong></div><span class="ar">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<footer><span>© 2026 My Soul · Премиум-клуб · Астана</span><a href="https://www.instagram.com/club.mysoul/" target="_blank" rel="noopener" style="text-decoration:none">Instagram @club.mysoul ↗</a></footer>
+
+<a class="float wa" id="float" href="#">Вступить в клуб ↗</a>
+
+<script>
+{
+const WA='https://wa.me/77751600636?text='+encodeURIComponent('Здравствуйте! Хочу узнать о вступлении в клуб My Soul.');
+document.querySelectorAll('a.wa').forEach(a=>{a.href=WA;a.target='_blank';a.rel='noopener'});
+
+// first screen height fixed once (iOS)
+document.documentElement.style.setProperty('--vh',window.innerHeight+'px');
+
+// reveal
+const io=new IntersectionObserver(es=>{let d=0;es.forEach(e=>{if(e.isIntersecting){e.target.style.transitionDelay=Math.min(d,180)+'ms';d+=60;e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -15% 0px'});
+document.querySelectorAll('.rise').forEach(el=>io.observe(el));
+
+// season
+const S=[
+['Окт','Октябрь',2026,'Знакомство',['Авторский тренинг Бахыт Курмановой','Stand Up Night','Завтрак с психологом','Halloween Party']],
+['Ноя','Ноябрь',2026,'Перезагрузка',['My Soul Weekend · Rixos Borovoe','Киноразбор с психологом','Mafia Night','Встреча с приглашённым экспертом']],
+['Дек','Декабрь',2026,'Желания',['Игра «Мафия»','Пижамная вечеринка с новогодней фотосессией','Тренинг']],
+['Янв','Январь',2027,'Замедление',['Winter Weekend · Боровое','Театр / опера','Святочный вечер','Баня & Relax Day']],
+['Фев','Февраль',2027,'Любовь и тело',['My Soul Valentine Party','SPA Day · Onyx','Ice Day','Встреча с сексологом']],
+['Мар','Март',2027,'Женская сила',["Women’s Day Party",'Jewelry Art','Art Day','Авторский тренинг Бахыт Курмановой']],
+['Апр','Апрель',2027,'Движение',['Almaty Weekend','Bachata Day','My Soul Party','Авторская тренинг-медитация']],
+['Май','Май',2027,'Природа',['Horse Riding Day','BBQ Opening','Путешествие My Soul','Pilates Outdoor']],
+['Июн','Июнь',2027,'Свобода',['Breakfast in the Park','Bayanaul Adventure Weekend','Open Air Cinema','Morning Yoga']],
+['Июл','Июль',2027,'Красота жизни',['My Soul Picnic','Summer Escape','Beauty Day','Авторский тренинг Бахыт Курмановой']],
+['Авг','Август',2027,'Мир и впечатления',['Summer Weekend','My Soul Travel · Georgia','Gastronomic & Wine Night','Closing Event My Soul — финал сезона']]
+];
+const now=new Date(),mIdx=[9,10,11,0,1,2,3,4,5,6,7];
+let cur=S.findIndex((s,i)=>s[2]===now.getFullYear()&&mIdx[i]===now.getMonth());
+const live=cur;if(cur<0)cur=0;
+const box=document.getElementById('months'),P=document.getElementById('panel');
+const ord=now.getFullYear()*12+now.getMonth(),past=i=>S[i][2]*12+mIdx[i]<ord;
+box.innerHTML=S.map((s,i)=>`<button class="mo${i===live?' now':''}${past(i)?' past':''}" role="tab" id="m${i}" aria-selected="false">${s[0]} ${String(s[2]).slice(2)}</button>`).join('');
+function show(i,scroll){
+  cur=(i+S.length)%S.length;const s=S[cur];
+  box.querySelectorAll('.mo').forEach((b,j)=>b.setAttribute('aria-selected',j===cur));
+  document.getElementById('theme').textContent=s[3];
+  document.getElementById('meta').textContent=s[1]+' '+s[2]+' · '+(cur+1)+' из 11';
+  document.getElementById('badge').innerHTML=cur===live?'<span class="badge">Идёт сейчас</span>':past(cur)?'<span class="badge done">Уже прошло</span>':'';
+  P.classList.toggle('was',past(cur));
+  document.getElementById('events').innerHTML=s[4].map((e,k)=>`<li><span>${String(k+1).padStart(2,'0')}</span>${e}</li>`).join('');
+  P.classList.remove('swap');void P.offsetWidth;P.classList.add('swap');
+  if(scroll){const b=document.getElementById('m'+cur);box.scrollTo({left:b.offsetLeft-box.offsetLeft-12,behavior:'smooth'})}
+}
+box.addEventListener('click',e=>{const b=e.target.closest('.mo');if(b)show(+b.id.slice(1),true)});
+document.getElementById('prev').onclick=()=>show(cur-1,true);
+document.getElementById('next').onclick=()=>show(cur+1,true);
+box.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1,true);if(e.key==='ArrowLeft')show(cur-1,true)});
+show(cur,false);
+P.classList.remove('swap');
+requestAnimationFrame(()=>{const b=document.getElementById('m'+cur);box.scrollLeft=b.offsetLeft-box.offsetLeft-12});
+
+
+// floating CTA: hidden on hero, membership, contacts
+const fl=document.getElementById('float'),hide=new Set();
+const fo=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?hide.add(e.target):hide.delete(e.target));fl.classList.toggle('on',hide.size===0)});
+['top','membership','contacts'].forEach(id=>fo.observe(document.getElementById(id)));
+}
+</script>
+</body>
+</html>
